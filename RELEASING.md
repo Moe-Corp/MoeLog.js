@@ -20,7 +20,8 @@ The four packages (`core`, `sidecar`, `node`, `bun`) always share one version.
    messages.
 2. On every push to `main`, release-please opens or updates a pull request titled
    `chore: release <version>`. It bumps the version everywhere and writes `CHANGELOG.md`.
-3. Merging that pull request tags `v<version>` and creates the GitHub release.
+3. Merging that pull request tags `v<version>`, creates the GitHub release and publishes the four
+   packages to npm.
 
 The release pull request can stay open for as long as you like; it keeps updating itself.
 Merge it when you want to ship what it contains.
@@ -50,6 +51,24 @@ holds.
    `release-as` is set, every release pull request uses that exact version.
 4. Close the milestone on GitHub.
 
+## Publishing to npm
+
+The `npm` job of `.github/workflows/release.yml` runs when a release is created. It checks out the
+tag, runs typecheck, build, size and tests, and then `scripts/release-npm.ts`:
+
+- **No npm token is stored anywhere.** It uses [trusted publishing](https://docs.npmjs.com/trusted-publishers):
+  npm trades the workflow's OIDC identity for a short-lived credential. Each package on npmjs.com
+  trusts the `release.yml` workflow of `Moe-Corp/MoeLog.js`, in the `npm` environment.
+- **Every tarball carries a provenance attestation** linking it to this repository and commit.
+- **Bun packs, npm publishes.** Bun replaces `workspace:*` with the exact version; `bun publish`
+  cannot do trusted publishing.
+- **The dist-tag follows the version:** `0.2.0-alpha.3` goes to `alpha`, `0.2.0` to `latest`.
+- **Packages go out in dependency order:** core, sidecar, node, bun.
+- **A failed run can be re-run** from the Actions tab. Versions already on npm are skipped.
+
+`bun run publicar` is the manual fallback. It uses your own npm login and 2FA code, and the same
+dist-tag rule.
+
 ## Where the version lives
 
 release-please updates all of these in the release pull request:
@@ -68,5 +87,3 @@ the file to `extra-files` in `release-please-config.json`.
   do not trigger other workflows. It only touches versions and the changelog.
 - **release-please marks every 0.x release as a pre-release on GitHub.** The release workflow
   removes that flag from stable versions and marks them as latest.
-- **Publishing to npm is not automated yet** (#4). Until it is, publish a release by hand with
-  `bun run publicar` after the release pull request is merged.
