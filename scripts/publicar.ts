@@ -39,7 +39,15 @@ const ROOT = new URL('..', import.meta.url).pathname
 const otpFlag = process.argv.indexOf('--otp')
 const otp = otpFlag >= 0 ? process.argv[otpFlag + 1] : undefined
 
-console.log(dry ? '\n  DRY RUN — nothing is published\n' : '\n  PUBLISHING FOR REAL\n')
+/**
+ * Without an explicit tag npm puts every version on `latest`, alphas included:
+ * that is how 0.0.2-alpha.1 ended up there. Same rule as the CI release
+ * (scripts/release-npm.ts): '0.2.0-alpha.3' goes to 'alpha'.
+ */
+const version: string = (await Bun.file(`${ROOT}package.json`).json()).version
+const distTag = version.includes('-') ? version.split('-')[1]!.split('.')[0]! : 'latest'
+
+console.log(dry ? '\n  DRY RUN — nothing is published\n' : `\n  PUBLISHING FOR REAL (dist-tag "${distTag}")\n`)
 
 /**
  * Pre-flight check.
@@ -90,8 +98,8 @@ for (const pkg of PACKAGES) {
   const r = dry
     ? await Bun.$`bun pm pack --dry-run`.cwd(dir).nothrow()
     : otp
-      ? await Bun.$`bun publish --otp ${otp}`.cwd(dir).nothrow()
-      : await Bun.$`bun publish`.cwd(dir).nothrow()
+      ? await Bun.$`bun publish --tag ${distTag} --otp ${otp}`.cwd(dir).nothrow()
+      : await Bun.$`bun publish --tag ${distTag}`.cwd(dir).nothrow()
 
   if (r.exitCode !== 0) {
     if (dry) {
