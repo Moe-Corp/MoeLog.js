@@ -7,7 +7,7 @@
  * tarball to this repository and this commit.
  *
  * Bun packs and npm publishes. Bun is what replaces `workspace:*` with the
- * exact version when packing (see scripts/publicar.ts). `bun publish` does not
+ * exact version when packing (see scripts/publish-manual.ts). `bun publish` does not
  * support trusted publishing; `npm publish` does, from 11.5.1 on.
  *
  * Safe to re-run: a version already on the registry is skipped, so a run that

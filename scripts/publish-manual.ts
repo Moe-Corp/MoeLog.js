@@ -24,7 +24,7 @@ if (agent.startsWith('npm')) {
   version when packing; npm does not, and would publish a package that cannot
   be installed outside this repository.
 
-  Use:  bun run publicar
+  Use:  bun run publish:manual
 `)
   process.exit(1)
 }
@@ -34,7 +34,7 @@ const ROOT = new URL('..', import.meta.url).pathname
 
 /**
  * npm requires two-factor authentication to publish. Pass the code from your
- * authenticator app:  bun run publicar -- --otp 123456
+ * authenticator app:  bun run publish:manual -- --otp 123456
  */
 const otpFlag = process.argv.indexOf('--otp')
 const otp = otpFlag >= 0 ? process.argv[otpFlag + 1] : undefined
@@ -71,7 +71,7 @@ if (!dry) {
     1. Enable it at https://www.npmjs.com/settings/~/profile  (Enable 2FA)
     2. Publish again passing the code from your authenticator app:
 
-       bun run publicar -- --otp 123456
+       bun run publish:manual -- --otp 123456
 `)
     process.exit(1)
   }

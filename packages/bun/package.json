@@ -1,7 +1,7 @@
 {
   "name": "@moecorp/moelog-bun",
   "version": "0.0.2-alpha.2",
-  "description": "SDK de MoeLog para Bun. Entrega los eventos a un sidecar fuera del proceso.",
+  "description": "MoeLog SDK for Bun. Hands events to a sidecar outside the process.",
   "keywords": [
     "observability",
     "logging",

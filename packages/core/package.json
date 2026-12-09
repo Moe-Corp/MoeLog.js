@@ -1,7 +1,7 @@
 {
   "name": "@moecorp/moelog-core",
   "version": "0.0.2-alpha.2",
-  "description": "Microkernel de MoeLog: ring buffer, scope, hooks y serializacion MLWP. Cero dependencias.",
+  "description": "MoeLog microkernel: ring buffer, scope, hooks and MLWP serialization. Zero dependencies.",
   "keywords": [
     "observability",
     "logging",

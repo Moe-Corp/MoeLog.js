@@ -250,11 +250,11 @@ test/                    failure-mode tests: every way an app dies, under Node a
 ## Development
 
 ```bash
-bun run build              # builds the four packages
-bun run typecheck          # tsc --noEmit, tests included
-bun run test               # unit + failure-mode tests (build first: the latter run on dist/)
-bun run size               # byte budget per package, as CI enforces it (build first)
-bun run publicar:ensayo    # dry run: shows exactly what would be published
+bun run build                   # builds the four packages
+bun run typecheck               # tsc --noEmit, tests included
+bun run test                    # unit + failure-mode tests (build first: the latter run on dist/)
+bun run size                    # byte budget per package, as CI enforces it (build first)
+bun run publish:manual:dry-run  # shows exactly what would be published
 ```
 
 The failure-mode tests need `node` on the PATH: every scenario runs under Node and under Bun.
