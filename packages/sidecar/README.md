@@ -40,8 +40,4 @@ different versions fighting over it would be an expensive bug to debug.
 
 ## License
 
-[AGPL-3.0-only](./LICENSE).
-
-Note that this SDK is **imported into your application**, so the AGPL's copyleft reaches further
-here than it would for a server-only project. If that is a problem for your use case, open an
-issue: a permissive license for the SDKs with AGPL kept for the server is under consideration.
+[Apache-2.0](./LICENSE). The MoeLog server is licensed separately, under AGPL-3.0.
