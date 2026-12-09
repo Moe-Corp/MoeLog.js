@@ -66,7 +66,7 @@ tag, runs typecheck, build, size and tests, and then `scripts/release-npm.ts`:
 - **Packages go out in dependency order:** core, sidecar, node, bun.
 - **A failed run can be re-run** from the Actions tab. Versions already on npm are skipped.
 
-`bun run publicar` is the manual fallback. It uses your own npm login and 2FA code, and the same
+`bun run publish:manual` is the manual fallback. It uses your own npm login and 2FA code, and the same
 dist-tag rule.
 
 ## Where the version lives

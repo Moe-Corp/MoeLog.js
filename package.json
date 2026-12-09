@@ -13,8 +13,8 @@
     "typecheck": "tsc --noEmit",
     "test": "bun test",
     "size": "size-limit",
-    "publicar": "bun run scripts/publicar.ts",
-    "publicar:ensayo": "bun run scripts/publicar.ts --dry-run"
+    "publish:manual": "bun run scripts/publish-manual.ts",
+    "publish:manual:dry-run": "bun run scripts/publish-manual.ts --dry-run"
   },
   "engines": {
     "node": ">=18"

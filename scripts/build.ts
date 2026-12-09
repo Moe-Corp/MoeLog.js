@@ -112,9 +112,9 @@ for (const pkg of PACKAGES) {
     `${ROOT}packages/${pkg}/src/index.ts`,
   ]
   const r = await Bun.$`bunx tsc ${args}`.nothrow().quiet()
-  const generado = await Bun.file(`${ROOT}packages/${pkg}/dist/index.d.ts`).exists()
-  console.log(generado ? `v dts ${pkg}/dist/index.d.ts` : `x dts ${pkg} — ${r.stderr.toString().slice(0, 200)}`)
-  if (!generado) process.exit(1)
+  const generated = await Bun.file(`${ROOT}packages/${pkg}/dist/index.d.ts`).exists()
+  console.log(generated ? `v dts ${pkg}/dist/index.d.ts` : `x dts ${pkg} — ${r.stderr.toString().slice(0, 200)}`)
+  if (!generated) process.exit(1)
 }
 
 /**

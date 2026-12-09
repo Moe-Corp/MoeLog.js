@@ -1,14 +1,15 @@
 {
   "name": "@moecorp/moelog-node",
   "version": "0.0.2-alpha.2",
-  "description": "SDK de MoeLog para Node. Entrega los eventos a un sidecar fuera del proceso.",
+  "description": "MoeLog SDK for Node. Hands events to a sidecar outside the process.",
   "keywords": [
     "observability",
     "logging",
     "errors",
     "monitoring",
     "sidecar",
-    "moelog"
+    "moelog",
+    "web server"
   ],
   "license": "Apache-2.0",
   "homepage": "https://github.com/Moe-Corp/MoeLog.js/tree/main/packages/node#readme",
