@@ -1,6 +1,6 @@
 {
   "name": "@moecorp/moelog-sidecar",
-  "version": "0.0.2-alpha.2",
+  "version": "0.0.2-alpha.3",
   "description": "The MoeLog sidecar channel: protocol, transport, daemon and CLI. Shared by every server-side SDK.",
   "keywords": [
     "observability",
