@@ -272,11 +272,13 @@ Versions, the changelog and releases are automated: see [RELEASING.md](RELEASING
 
 ## License
 
-[AGPL-3.0-only](LICENSE).
+The SDKs in this repository are licensed under [Apache-2.0](LICENSE). You can use them in
+closed-source and commercial applications.
 
-Note that the SDKs are **imported into the user's application**, so the AGPL's copyleft reaches
-further here than it would for a server-only project.
+[MoeLog.server](https://github.com/Moe-Corp/MoeLog.server) is licensed under AGPL-3.0. The split is
+deliberate. An SDK is imported into your application, and many companies do not allow AGPL code
+there. The server runs on its own, and your application only sends it data over the network. This
+is the same split Sentry and Grafana use.
 
-Splitting the licensing is still an open decision: permissive (Apache-2.0) for the SDKs, with the
-AGPL kept for the server — which is the pattern Sentry and Grafana both follow, and for the same
-reason. If the current licensing blocks your use case, open an issue.
+`0.0.2-alpha.1` was published under AGPL-3.0-only. That version keeps that license; every version
+after it is Apache-2.0.

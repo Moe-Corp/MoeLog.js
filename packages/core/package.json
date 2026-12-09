@@ -10,7 +10,7 @@
     "sidecar",
     "moelog"
   ],
-  "license": "AGPL-3.0-only",
+  "license": "Apache-2.0",
   "homepage": "https://github.com/Moe-Corp/MoeLog.js/tree/main/packages/core#readme",
   "repository": {
     "type": "git",

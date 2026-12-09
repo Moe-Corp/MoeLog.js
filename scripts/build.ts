@@ -121,9 +121,9 @@ for (const pkg of PACKAGES) {
  * The license travels INSIDE each package.
  *
  * npm only includes the LICENSE that sits in the package folder; the monorepo
- * root does not count. The AGPL requires the text to accompany every copy of
- * the software, so this is not cosmetic. Copying it at build time avoids
- * keeping four copies in sync by hand.
+ * root does not count. Apache-2.0 (section 4a) requires a copy of the license
+ * to go with every redistribution, so this is not cosmetic. Copying it at
+ * build time avoids keeping four copies in sync by hand.
  */
 for (const pkg of PACKAGES) {
   copyFileSync(`${ROOT}LICENSE`, `${ROOT}packages/${pkg}/LICENSE`)
