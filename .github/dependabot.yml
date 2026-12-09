@@ -1,0 +1,17 @@
+# Keeps the commit SHAs that pin every GitHub Action up to date. Each PR moves
+# the pin and the version comment next to it together.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Leave a new release a week to be pulled or fixed before adopting it.
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    # ci: is hidden in the changelog and does not create a release.
+    commit-message:
+      prefix: ci
