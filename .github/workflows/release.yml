@@ -79,8 +79,8 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      # The release PR does not run CI (it is opened with GITHUB_TOKEN), so the
-      # tagged commit is checked here, right before it ships.
+      # The release PR's CI only runs once a maintainer approves it, so the
+      # tagged commit is checked again here, right before it ships.
       - run: bun run typecheck
       - run: bun run build
       - run: bun run size
