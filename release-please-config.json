@@ -24,6 +24,7 @@
   ],
   "packages": {
     ".": {
+      "release-as": "0.1.0",
       "package-name": "moelog-js",
       "extra-files": [
         { "type": "json", "path": "packages/core/package.json", "jsonpath": "$.version" },

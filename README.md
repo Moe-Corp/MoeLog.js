@@ -3,7 +3,7 @@
 The JavaScript/TypeScript SDK for **MoeLog**: logs, errors and process health, at almost no cost
 inside your application.
 
-> **Status: alpha (0.0.2-alpha.3).** The protocol may change. This repository holds the <!-- x-release-please-version -->
+> **Status: pre-1.0 (0.0.2-alpha.3).** The wire protocol, MLWP v1, is not frozen yet. This repository holds the <!-- x-release-please-version -->
 > JavaScript SDK only; the ingest API and dashboard live in
 > [MoeLog.server](https://github.com/Moe-Corp/MoeLog.server).
 
@@ -84,18 +84,13 @@ be alive, and warning that the app never started would need it to have started.
 
 ---
 
-## Installation (local, not published yet)
+## Installation
+
+One **or** the other, depending on your runtime:
 
 ```bash
-bun install          # installs the whole workspace
-bun run build        # produces packages/*/dist
-```
-
-In your project, one **or** the other depending on your runtime:
-
-```json
-{ "dependencies": { "@moecorp/moelog-node": "file:../path/to/MoeLog.js/packages/node" } }
-{ "dependencies": { "@moecorp/moelog-bun":  "file:../path/to/MoeLog.js/packages/bun"  } }
+bun add @moecorp/moelog-bun          # Bun
+npm install @moecorp/moelog-node     # Node
 ```
 
 Do not install both. Each one declares the `moelog` binary, and both pull the same sidecar.
