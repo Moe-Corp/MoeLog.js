@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0](https://github.com/Moe-Corp/MoeLog.js/compare/v0.0.2-alpha.3...v0.1.0) (2026-12-13)
+
+
+### Miscellaneous
+
+* release 0.1.0 ([#38](https://github.com/Moe-Corp/MoeLog.js/issues/38)) ([4514ef0](https://github.com/Moe-Corp/MoeLog.js/commit/4514ef0a5b9b71dfada4f3e0a8d6fc21e25d47c1))
+
 ## [0.0.2-alpha.3](https://github.com/Moe-Corp/MoeLog.js/compare/v0.0.2-alpha.2...v0.0.2-alpha.3) (2026-12-09)
 
 
