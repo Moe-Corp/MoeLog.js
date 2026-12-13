@@ -3,7 +3,7 @@
 The JavaScript/TypeScript SDK for **MoeLog**: logs, errors and process health, at almost no cost
 inside your application.
 
-> **Status: pre-1.0 (0.0.2-alpha.3).** The wire protocol, MLWP v1, is not frozen yet. This repository holds the <!-- x-release-please-version -->
+> **Status: pre-1.0 (0.1.0).** The wire protocol, MLWP v1, is not frozen yet. This repository holds the <!-- x-release-please-version -->
 > JavaScript SDK only; the ingest API and dashboard live in
 > [MoeLog.server](https://github.com/Moe-Corp/MoeLog.server).
 
